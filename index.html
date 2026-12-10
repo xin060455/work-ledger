@@ -21,7 +21,24 @@ button,.btn{border:0;border-radius:12px;background:var(--green);color:white;padd
 h2{font-size:18px;margin:8px 0 14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.entry{padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}
 label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid #ddd9d0;border-radius:11px;padding:12px;font-size:16px;background:white;color:var(--ink)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.actions{display:flex;gap:8px;margin-top:15px}.actions button{flex:1}
 .hidden{display:none!important}.pill{display:inline-block;border-radius:99px;background:#eef5ef;color:var(--green);padding:5px 9px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:22px 5px}
-</style>
+.formgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.formgrid > div {
+  min-width: 0;
+}
+.formgrid input,
+.formgrid select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.formgrid .full {
+  grid-column: 1 / -1;
+}</style>
 </head>
 <body>
 <header><div class="row"><div><h1>我的工作記帳本</h1><small id="today"></small></div><span class="pill">個人使用</span></div></header>
